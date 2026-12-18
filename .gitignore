@@ -6,3 +6,11 @@ __pycache__/
 prepared_*.csv
 service_demo.pptx
 screenshots/
+
+models/
+saved_models/
+*.keras
+tuning_runs/
+catboost_info/
+data/card_transdata.csv
+data/cleaned_lab3.csv
