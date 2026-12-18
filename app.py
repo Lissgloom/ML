@@ -20,6 +20,9 @@ if page == "О проекте":
         try:
             artifact = joblib.load(MODEL_PATH)
             st.write("Входные признаки:", artifact["feature_columns"])
+            st.write("Обучающих записей:", artifact.get("training_rows", "не указано"))
+            st.write("Целевое поле:", artifact.get("target_column", "не указано"))
+            st.write("Классы:", artifact.get("classes", []))
             st.write("Тип модели:", artifact["pipeline"].named_steps["model"].__class__.__name__)
         except Exception as error:
             st.warning(f"Не удалось прочитать описание модели: {error}")
