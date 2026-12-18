@@ -23,7 +23,9 @@ if page == "О проекте":
             st.write("Обучающих записей:", artifact.get("training_rows", "не указано"))
             st.write("Целевое поле:", artifact.get("target_column", "не указано"))
             st.write("Классы:", artifact.get("classes", []))
-            st.write("Тип модели:", artifact["pipeline"].named_steps["model"].__class__.__name__)
+            st.write(
+                "Тип модели:", artifact["pipeline"].named_steps["model"].__class__.__name__
+            )
         except Exception as error:
             st.warning(f"Не удалось прочитать описание модели: {error}")
 else:
@@ -61,7 +63,8 @@ else:
                 predictions = artifact["pipeline"].predict(features)
             result = pd.DataFrame({ID_COL: identifiers.to_numpy(), PRED_COL: predictions})
             st.dataframe(result, use_container_width=True)
-            st.download_button("Скачать прогнозы", result.to_csv(index=False).encode("utf-8-sig"),
+            st.download_button(
+                "Скачать прогнозы", result.to_csv(index=False).encode("utf-8-sig"),
                                file_name="predictions.csv", mime="text/csv")
         except Exception as error:
             st.error(f"Не удалось обработать файл: {error}")
