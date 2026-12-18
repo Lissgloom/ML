@@ -44,7 +44,13 @@ else:
                 missing = set(artifact["feature_columns"]) - set(df.columns)
                 if missing:
                     raise ValueError(f"Отсутствуют входные поля: {sorted(missing)}")
-                predictions = artifact["pipeline"].predict(df[artifact["feature_columns"]])
+                features = df[artifact["feature_columns"]].copy()
+                features = features.replace(r"^\s*$", pd.NA, regex=True)
+                features = features.replace(artifact.get("missing_markers", []), pd.NA)
+                for col in artifact.get("numeric_columns", []):
+                    features[col] = pd.to_numeric(features[col], errors="coerce")
+                features = features.astype(object).where(features.notna(), float("nan"))
+                predictions = artifact["pipeline"].predict(features)
             result = pd.DataFrame({ID_COL: identifiers.to_numpy(), PRED_COL: predictions})
             st.dataframe(result, use_container_width=True)
             st.download_button("Скачать прогнозы", result.to_csv(index=False).encode("utf-8-sig"),
