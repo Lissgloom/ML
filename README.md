@@ -2,10 +2,16 @@
 
 Учебный проект по CRISP-DM, обработке данных, моделированию и применению ML.
 
-| Ветка | Материалы |
-| --- | --- |
-| `main` | [Сквозной шаблон](ml_pipeline_template.ipynb), [приложение](app.py), [конспекты лекций](lectures/README.md) |
-| `classification` | `classification_heart_disease.ipynb`, `classification_fraud.ipynb`, `classification_template.ipynb` |
-| `regression` | `regression_heart_disease.ipynb`, `regression_diamonds.ipynb`, `regression_template.ipynb` |
+| Материал | Открыть с кликабельным оглавлением (.md) | Ноутбук (.ipynb) |
+| --- | --- | --- |
+| Сквозной шаблон | [Читать](docs/ml_pipeline_template.md) | [Открыть](ml_pipeline_template.ipynb) |
 
-Выберите ветку в списке веток GitHub. Каждая содержит отдельные практические работы и самостоятельный универсальный шаблон.
+- [Приложение](app.py)
+- [Конспекты лекций](lectures/README.md)
+
+## Ветки
+
+- `classification` — сердечные заболевания, обнаружение мошенничества, универсальный шаблон классификации.
+- `regression` — сердечные заболевания, стоимость бриллиантов, универсальный шаблон регрессии.
+
+Выберите ветку в списке веток GitHub. Все текстовые версии содержат исходный код и ссылки на разделы.
