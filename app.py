@@ -52,7 +52,12 @@ else:
                 features = features.replace(artifact.get("missing_markers", []), pd.NA)
                 for col in artifact.get("numeric_columns", []):
                     features[col] = pd.to_numeric(features[col], errors="coerce")
-                features = features.astype(object).where(features.notna(), float("nan"))
+                for col in features:
+                    if col not in artifact.get("numeric_columns", []):
+                        features[col] = features[col].map(
+                            lambda v: str(v) if pd.notna(v) else float("nan")
+                        )
+                features = features.where(features.notna(), float("nan"))
                 predictions = artifact["pipeline"].predict(features)
             result = pd.DataFrame({ID_COL: identifiers.to_numpy(), PRED_COL: predictions})
             st.dataframe(result, use_container_width=True)
