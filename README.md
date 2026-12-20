@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Сердечные заболевания | [Читать](docs/classification_heart_disease.md) | [Открыть](classification_heart_disease.ipynb) |
 | Мошеннические транзакции | [Читать](docs/classification_fraud.md) | [Открыть](classification_fraud.ipynb) |
-| Универсальный шаблон | [Читать](docs/classification_template.md) | [Открыть](classification_template.ipynb) |
+| Справочник по вариантам решения (v2) | [Читать](docs/classification_template-v2.md) | [Открыть](classification_template-v2.ipynb) |
 
 ## Данные
 
@@ -12,4 +12,6 @@
 
 Текстовые версии имеют кликабельные оглавления. Для повторного запуска используйте корень репозитория как рабочую директорию. Зависимости указаны в ноутбуках.
 
-Конспекты лекций находятся в ветке `main`, в папке `lectures/`.
+Конспекты лекций находятся в [main/lectures](https://github.com/Lissgloom/ML/tree/main/lectures).
+
+[Теория и выбор методов](https://github.com/Lissgloom/ML/blob/main/docs/ml_guide_theory.md) · [Применение модели и сборка проекта](https://github.com/Lissgloom/ML/blob/main/docs/ml_deployment_template.md)
